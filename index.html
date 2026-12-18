@@ -1280,7 +1280,7 @@ function newIdea(g,prev){const G=GENRES[g],n=DRUMLIB[g].length;let gv=ri(0,n-1);
   return {g,p:ri(0,G.progs.length-1),key:pick(G.keys),bpm:ri(G.bpm[0],G.bpm[1]),gv,ms:ri(1,99999)};}
 const ideaKey=i=>`${i.g}${i.p}${i.key}${i.bpm}|${i.gv??''}|${i.ms??''}`;
 const ideaText=i=>progOf(i).map(chordName).join(' → ');
-function fresh(){return {v:2,day:1,money:500,fans:0,nid:1,members:[],lineup:[],songs:[],applicants:[],flyers:[],
+function fresh(){return {v:2,day:1,money:1000,fans:0,nid:1,members:[],lineup:[],songs:[],applicants:[],flyers:[],
   up:{rec:1,room:1,dorm:1,print:0},cast:false,performed:false,practiced:false,started:false,starter:null,idea:newIdea('forest'),trend:pick(GENRE_IDS)};}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&s.v===2)return s;}catch(e){}return null;}
@@ -1519,7 +1519,7 @@ const ACT={close:()=>closePanel()};
 
 /* ---------- 시작 ---------- */
 VIEWS.intro=()=>({title:'밴드를 시작해요',sub:'Band Animals · 동물 밴드 경영',noClose:true,body:`
-  <p class="note">동물 밴드원을 모아 곡을 만들고, 공연해서 돈과 팬을 버는 게임이에요. 같은 동물이라도 밴드원마다 음색과 연주 버릇이 달라요. 곡 점수는 게임이 실제로 연주한 소리를 듣고 매겨요. 시작 자금은 ${won(500)}이에요.</p>
+  <p class="note">동물 밴드원을 모아 곡을 만들고, 공연해서 돈과 팬을 버는 게임이에요. 같은 동물이라도 밴드원마다 음색과 연주 버릇이 달라요. 곡 점수는 게임이 실제로 연주한 소리를 듣고 매겨요. 시작 자금은 ${won(1000)}이에요.</p>
   <div class="row" style="justify-content:space-between"><h3>첫 밴드원을 한 명 고르세요 (무료)</h3>${audBar()}</div>
   <div class="grid">${S.starter.map(c=>`<div class="box">${memberMini(c)}<div class="row" style="margin-top:10px"><button class="btn sm" data-act="aud" data-id="${c.id}">${P.tag==='aud'+c.id?'■ 멈춤':'▶ 들어보기'}</button><button class="btn sm primary" data-act="pickStarter" data-id="${c.id}">이 친구로 시작</button></div></div>`).join('')}</div>`});
 ACT.pickStarter=d=>{const c=S.starter.find(x=>x.id===+d.id);if(!c)return;stopPlay();
